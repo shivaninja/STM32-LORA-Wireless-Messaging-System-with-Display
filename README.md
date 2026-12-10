@@ -246,6 +246,41 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 /* USER CODE END 4 */
 ```
 
+# A. Global variables
+Global Variables Used In Code & their purpose:
+uint32_t previousTick = 0;
+uint16_t readValue;
+uint8_t charValue;
+uint8_t singleChar[1] = {0};
+uint8_t dataBuffer[20] = {0};
+uint8_t dataIndex = 0;
+uint8_t txBuffer[20] = {0};
+uint8_t rxBuffer[20] = {0};
+uint8_t rxIndex = 0;
+uint8_t rxData;
+
+# Variable Purpose
+previousTick: Stores the last button action time for debouncing
+readValue: Stores ADC reading
+charValue: Stores the converted ASCII character
+singleChar: Holds the currently selected character
+dataBuffer: Stores characters being composed
+dataIndex: Tracks the current message position
+txBuffer: Stores outgoing UART data
+One important thing: txBuffer and rxBuffer are separate because transmission and
+reception are independent operations.
+B. ADC – Reading the potentiometer
+Main loop:
+Contains potentiometer that provides an analog voltage.
+The STM32F103 has a 12-bit ADC, meaning it converts analog voltage into a digital value
+between:
+Code then converts that ADC value into an ASCII character:
+Why divide by 65 and add 32?
+rxBuffer Stores incoming characters
+rxIndex Tracks received message position
+rxData Temporarily stores one received byte
+
+
 # Notes & Tips
 
 The LoRA modules used (E220-900T22D) are rated up to 5 km LOS, though power and frequency regulations vary by region. Always check local radio regulations. 
