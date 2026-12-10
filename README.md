@@ -289,6 +289,12 @@ dataIndex: Tracks the current message position
 
 txBuffer: Stores outgoing UART data
 
+rxBuffer Stores incoming characters
+
+rxIndex Tracks received message position
+
+rxData Temporarily stores one received byte
+
 
 One important thing: txBuffer and rxBuffer are separate because transmission and
 reception are independent operations.
