@@ -249,6 +249,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 # A. Global variables
 Global Variables Used In Code & their purpose:
 
+```
+
 uint32_t previousTick = 0;
 
 uint16_t readValue;
@@ -269,6 +271,8 @@ uint8_t rxIndex = 0;
 
 uint8_t rxData;
 
+```
+
 # Variable Purpose
 
 previousTick: Stores the last button action time for debouncing
@@ -284,6 +288,7 @@ dataBuffer: Stores characters being composed
 dataIndex: Tracks the current message position
 
 txBuffer: Stores outgoing UART data
+
 
 One important thing: txBuffer and rxBuffer are separate because transmission and
 reception are independent operations.
